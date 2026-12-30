@@ -1,0 +1,62 @@
+/*
+https://leetcode.com/problems/max-consecutive-ones/description/
+
+Given a binary array nums, return the maximum number of consecutive 1's in the array.
+
+ 
+
+Example 1:
+
+Input: nums = [1,1,0,1,1,1]
+Output: 3
+Explanation: The first two digits or the last three digits are consecutive 1s. The maximum number of consecutive 1s is 3.
+Example 2:
+
+Input: nums = [1,0,1,1,0,1]
+Output: 2
+ 
+
+Constraints:
+
+1 <= nums.length <= 105
+nums[i] is either 0 or 1.
+*/
+
+class Solution {
+public:
+    int findMaxConsecutiveOnes_BF(vector<int>& nums) {
+        int n = nums.size();
+        int maxOnes = 0;
+        for (int i = 0; i < n; i++) {            
+            for (int j = i; j < n; j++) {
+                if (nums[j] == 0) {
+                    int len = j - i;
+                    maxOnes = max(maxOnes, len);
+                    break;                    
+                }             
+            }            
+        }
+        return maxOnes;
+    }
+
+    int findMaxConsecutiveOnes_On(vector<int>& nums) {
+        int n = nums.size();
+        int maxOnes = 0;
+        int countOnes = 0;
+        
+        for (int i = 0; i < n; i++) {
+            if (nums[i] == 1)
+                countOnes++;
+            else {
+                maxOnes = max(maxOnes, countOnes);
+                countOnes = 0;
+            }
+        }
+        return max(maxOnes, countOnes);
+    }
+
+    int findMaxConsecutiveOnes(vector<int>& nums) {
+        //return findMaxConsecutiveOnes_BF(nums);
+        return findMaxConsecutiveOnes_On(nums); 
+    }
+};
